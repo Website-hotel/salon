@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loroi Salon | Premium Hair & Beauty in Colombo</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Elegance) & Montserrat (Modernity) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        salon: {
+                            gold: '#D4AF37', // Classic Gold
+                            goldLight: '#F3E5AB',
+                            black: '#0a0a0a', // Deepest Black
+                            charcoal: '#1C1C1C',
+                            cream: '#FDFBF7', // Warmer Cream
+                            gray: '#8C8C8C'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'zoom-slow': 'zoomSlow 20s infinite alternate linear',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        zoomSlow: {
+                            'from': { transform: 'scale(1)' },
+                            'to': { transform: 'scale(1.15)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base Styles */
+        body {
+            font-feature-settings: "pnum" on, "lnum" on;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 3px; }
+
+        /* Glassmorphism Utilities (Used only for Services/Client Stories) */
+        .glass-dark {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.85);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Hero Text Container Styling (Replaced Glassmorphism) */
+        .hero-text-container {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3));
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            padding: 2.5rem; /* Adjusted for mobile */
+        }
+        
+        /* Page Transition Styles (Added visibility for smoother transition) */
+        #main-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+
+        #main-content.page-exit {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+        }
+
+        /* Hamburger Animation */
+        .hamburger-line {
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: center;
+        }
+        
+        .menu-open .line-1 { transform: rotate(45deg) translate(5px, 6px); }
+        .menu-open .line-2 { opacity: 0; transform: translateX(-10px); }
+        .menu-open .line-3 { transform: rotate(-45deg) translate(5px, -6px); }
+
+        /* Mobile Menu Panel Fix: Use opacity/visibility instead of 'hidden' */
+        #mobile-menu {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
+        }
+
+        #mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav-link {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease-out;
+        }
+        
+        .menu-open .mobile-nav-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Button Hover Effect */
+        .btn-luxury {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .btn-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: all 0.6s;
+        }
+
+        .btn-luxury:hover::before {
+            left: 100%;
+        }
+
+        .btn-luxury::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background-color: #D4AF37;
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+        
+        .btn-luxury:hover::after {
+            height: 100%;
+        }
+        
+        .btn-luxury:hover {
+            color: white !important;
+            border-color: #D4AF37 !important;
+        }
+        
+        /* Marquee */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .marquee-container::before, .marquee-container::after {
+            content: ""; position: absolute; top: 0; width: 150px; height: 100%; z-index: 2;
+        }
+        .marquee-container::before { left: 0; background: linear-gradient(to right, #FDFBF7, transparent); }
+        .marquee-container::after { right: 0; background: linear-gradient(to left, #FDFBF7, transparent); }
+        .marquee-content { display: inline-flex; animation: scroll 30s linear infinite; }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* Text Selection */
+        ::selection { background: #D4AF37; color: white; }
+    </style>
+</head>
+<body class="bg-salon-cream text-salon-black font-sans antialiased selection:bg-salon-gold selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-dark transition-all duration-500" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24 transition-all duration-300" id="nav-container">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer group" onclick="navigateTo('home')">
+                    <span class="font-serif text-3xl sm:text-4xl font-light tracking-widest text-white group-hover:text-salon-gold transition-colors duration-500">LOROI<span class="text-salon-gold text-4xl sm:text-5xl leading-none">.</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-12 items-center">
+                    <a href="#" onclick="navigateTo('home')" class="nav-link text-gray-300 hover:text-white text-xs font-medium tracking-[0.2em] uppercase transition-all duration-300 hover:scale-105">Home</a>
+                    <a href="#" onclick="navigateTo('services')" class="nav-link text-gray-300 hover:text-white text-xs font-medium tracking-[0.2em] uppercase transition-all duration-300 hover:scale-105">Services</a>
+                    <a href="#" onclick="navigateTo('gallery')" class="nav-link text-gray-300 hover:text-white text-xs font-medium tracking-[0.2em] uppercase transition-all duration-300 hover:scale-105">Gallery</a>
+                    <a href="#" onclick="navigateTo('faq')" class="nav-link text-gray-300 hover:text-white text-xs font-medium tracking-[0.2em] uppercase transition-all duration-300 hover:scale-105">FAQ</a>
+                    <button onclick="document.getElementById('contact-section').scrollIntoView({behavior: 'smooth'})" class="border border-salon-gold/50 text-salon-gold px-8 py-3 hover:bg-salon-gold hover:text-white transition-all duration-300 uppercase text-[10px] font-bold tracking-[0.25em] relative overflow-hidden group">
+                        <span class="relative z-10">Book Now</span>
+                        <div class="absolute inset-0 h-full w-full bg-salon-gold transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" id="menu-btn" class="text-white hover:text-salon-gold focus:outline-none p-2 z-50 relative">
+                        <div class="w-8 h-8 flex flex-col justify-center space-y-1.5 overflow-hidden">
+                            <span class="hamburger-line line-1 block w-8 h-0.5 bg-current"></span>
+                            <span class="hamburger-line line-2 block w-8 h-0.5 bg-current"></span>
+                            <span class="hamburger-line line-3 block w-8 h-0.5 bg-current"></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel (Fixed: Z-index 40, active class controls visibility) -->
+        <div id="mobile-menu" class="md:hidden fixed inset-0 bg-salon-black/95 backdrop-blur-xl z-40 flex items-center justify-center transition-all duration-500">
+            <div class="flex flex-col space-y-8 text-center" id="mobile-links-container">
+                <a href="#" onclick="navigateTo('home'); toggleMobileMenu()" class="mobile-nav-link text-2xl tracking-[0.2em] font-serif font-light text-white hover:text-salon-gold uppercase transition-colors" style="transition-delay: 0.1s">Home</a>
+                <a href="#" onclick="navigateTo('services'); toggleMobileMenu()" class="mobile-nav-link text-2xl tracking-[0.2em] font-serif font-light text-white hover:text-salon-gold uppercase transition-colors" style="transition-delay: 0.2s">Services</a>
+                <a href="#" onclick="navigateTo('gallery'); toggleMobileMenu()" class="mobile-nav-link text-2xl tracking-[0.2em] font-serif font-light text-white hover:text-salon-gold uppercase transition-colors" style="transition-delay: 0.3s">Gallery</a>
+                <a href="#" onclick="navigateTo('faq'); toggleMobileMenu()" class="mobile-nav-link text-2xl tracking-[0.2em] font-serif font-light text-white hover:text-salon-gold uppercase transition-colors" style="transition-delay: 0.4s">FAQ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content Container -->
+    <main id="main-content">
+        <!-- Content injected via JS -->
+    </main>
+
+    <!-- Footer (Global) -->
+    <footer class="bg-salon-black text-white pt-24 pb-12 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-1">
+                    <h3 class="font-serif text-3xl font-light mb-6">LOROI<span class="text-salon-gold">.</span></h3>
+                    <p class="text-gray-500 text-xs leading-loose tracking-wide mb-8 font-light">
+                        Experience the art of beauty in the heart of Colombo. Where international standards meet Sri Lankan hospitality.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-500 hover:text-salon-gold transition-colors transform hover:-translate-y-1"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-salon-gold transition-colors transform hover:-translate-y-1"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                 <div class="md:ml-auto">
+                    <h4 class="text-[10px] font-bold uppercase tracking-[0.25em] mb-8 text-salon-gold">Explore</h4>
+                    <ul class="space-y-4 text-xs tracking-widest text-gray-400 font-light">
+                        <li><a href="#" onclick="navigateTo('home')" class="hover:text-white transition-colors">HOME</a></li>
+                        <li><a href="#" onclick="navigateTo('services')" class="hover:text-white transition-colors">SERVICES</a></li>
+                        <li><a href="#" onclick="navigateTo('gallery')" class="hover:text-white transition-colors">GALLERY</a></li>
+                        <li><a href="#" onclick="navigateTo('faq')" class="hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Hours -->
+                <div>
+                    <h4 class="text-[10px] font-bold uppercase tracking-[0.25em] mb-8 text-salon-gold">Opening Hours</h4>
+                    <ul class="space-y-4 text-xs tracking-widest text-gray-400 font-light">
+                        <li class="flex justify-between border-b border-gray-900 pb-2"><span>MON - FRI</span> <span>09:00 - 20:00</span></li>
+                        <li class="flex justify-between border-b border-gray-900 pb-2"><span>SATURDAY</span> <span>09:00 - 18:00</span></li>
+                        <li class="flex justify-between border-b border-gray-900 pb-2"><span>SUNDAY</span> <span>10:00 - 17:00</span></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-[10px] font-bold uppercase tracking-[0.25em] mb-8 text-salon-gold">Contact</h4>
+                    <ul class="space-y-6 text-xs tracking-wide text-gray-400 font-light">
+                        <li class="flex items-start"><i data-lucide="map-pin" class="w-4 h-4 mr-4 text-salon-gold shrink-0"></i> <span>No. 14, Horton Place,<br>Colombo 07, Sri Lanka</span></li>
+                        <li class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-4 text-salon-gold shrink-0"></i> <span>+94 11 234 5678</span></li>
+                        <li class="flex items-center"><i data-lucide="mail" class="w-4 h-4 mr-4 text-salon-gold shrink-0"></i> <span>hello@loroisalon.lk</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-900 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] text-gray-600 tracking-widest uppercase">
+                <p>&copy; 2024 Loroi Salon. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Designed for Elegance.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Data
+        const testimonials = [
+            { name: "Sarah Jenkins", role: "Tourist from UK", text: "I was nervous about getting my hair colored abroad, but Loroi Salon was exceptional. Better than my salon in London!" },
+            { name: "Dilini Perera", role: "Local Regular", text: "The only place I trust in Colombo. The ambiance is so relaxing, and the staff truly understands my hair texture." },
+            { name: "Michelle Zhang", role: "Expat", text: "Incredible hygiene standards and friendly staff. The facial treatment was the highlight of my month." }
+        ];
+
+        const faqs = [
+            { q: "Do I need to make an appointment?", a: "Yes, we highly recommend booking in advance, especially for weekends, to ensure we can accommodate you at your preferred time." },
+            { q: "Do you have experience with different hair types?", a: "Absolutely. Our stylists are trained internationally to handle diverse hair textures, from fine European hair to textured curly hair common in Sri Lanka." },
+            { q: "What brands do you use?", a: "We exclusively use premium international brands including L'Oreal Professional, Kérastase, OPI for nails, and Dermalogica for skin treatments." },
+            { q: "Is parking available?", a: "Yes, we have a dedicated private parking lot for our customers right in front of the salon." },
+            { q: "Do you accept foreign currency or cards?", a: "We accept all major credit cards (Visa, Mastercard, Amex). While we charge in LKR, we can provide estimated conversions." }
+        ];
+
+        const services = [
+            { category: "Hair Artistry", description: "Precision cuts and bespoke color.", items: [
+                { name: "Ladies Cut & Finish", price: "LKR 4,500+" },
+                { name: "Gentlemen's Cut", price: "LKR 3,000" },
+                { name: "Full Head Color (Ammonia Free)", price: "LKR 12,000+" },
+                { name: "Keratin Treatment", price: "LKR 25,000+" }
+            ]},
+            { category: "Skin & Esthetics", description: "Rejuvenating therapies for glowing skin.", items: [
+                { name: "Deep Cleansing Facial", price: "LKR 8,000" },
+                { name: "Anti-Aging Gold Facial", price: "LKR 10,500" },
+                { name: "Express Glow", price: "LKR 5,000" }
+            ]},
+            { category: "Nail Studio", description: "Meticulous care for hands and feet.", items: [
+                { name: "Gel Manicure", price: "LKR 4,000" },
+                { name: "Spa Pedicure", price: "LKR 4,500" },
+                { name: "Acrylic Full Set", price: "LKR 8,000" }
+            ]}
+        ];
+
+        const partners = [
+            "L'ORÉAL PROFESSIONNEL", "KÉRASTASE PARIS", "OPI", "DERMALOGICA", "OLAPLEX", "DYSON PROFESSIONAL", "SCHWARZKOPF", "MOROCCANOIL"
+        ];
+
+        // --- Pages Content Generators ---
+
+        function getHomePage() {
+            return `
+                <!-- 1. ADVANCED HERO SECTION (Non-Glass) -->
+                <section class="relative h-screen min-h-[600px] w-full overflow-hidden flex items-center justify-center">
+                    <!-- Background with Slow Zoom -->
+                    <div class="absolute inset-0 z-0">
+                        <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                             alt="Luxury Salon" 
+                             class="w-full h-full object-cover animate-zoom-slow origin-center brightness-[0.4]">
+                    </div>
+                    
+                    <!-- Content Overlay -->
+                    <div class="relative z-10 text-center px-4 max-w-6xl mx-auto text-white flex flex-col items-center">
+                        <div class="mb-4 sm:mb-6 overflow-hidden">
+                            <p class="text-salon-gold tracking-[0.4em] text-xs sm:text-sm font-bold uppercase animate-fade-in-up" style="animation-delay: 0.1s;">Est. 2024 • Colombo, Sri Lanka</p>
+                        </div>
+                        
+                        <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light mb-6 sm:mb-8 leading-[1.0] text-transparent bg-clip-text bg-gradient-to-br from-white via-gray-200 to-gray-500 animate-fade-in-up" style="animation-delay: 0.3s;">
+                            Define Your <br><span class="italic font-normal text-salon-gold/90">Elegance</span>
+                        </h1>
+                        
+                        <!-- Redesigned text container for better responsiveness and visibility -->
+                        <div class="max-w-xl mx-auto mb-10 sm:mb-12 hero-text-container rounded-sm animate-fade-in-up" style="animation-delay: 0.6s;">
+                            <p class="text-xs sm:text-sm md:text-base font-light tracking-widest text-gray-100 leading-loose">
+                                Colombo's premier destination for hair, skin, and wellness. <br>Where timeless beauty meets modern sophistication.
+                            </p>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center animate-fade-in-up" style="animation-delay: 0.9s;">
+                            <button onclick="navigateTo('services')" class="btn-luxury bg-transparent border border-white/50 backdrop-blur-sm text-white px-8 sm:px-12 py-3 sm:py-4 uppercase tracking-[0.2em] sm:tracking-[0.25em] text-xs font-bold transition-all min-w-[180px] sm:min-w-[220px]">
+                                View Services
+                            </button>
+                            <button onclick="document.getElementById('contact-section').scrollIntoView({behavior: 'smooth'})" class="btn-luxury bg-white text-salon-black px-8 sm:px-12 py-3 sm:py-4 uppercase tracking-[0.2em] sm:tracking-[0.25em] text-xs font-bold hover:bg-salon-gold hover:text-white transition-all min-w-[180px] sm:min-w-[220px]">
+                                Book Appointment
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. ABOUT SECTION -->
+                <section class="py-24 sm:py-32 bg-salon-cream relative">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+                            <div class="relative reveal order-2 md:order-1">
+                                <div class="absolute -top-6 -left-6 sm:-top-10 sm:-left-10 w-full h-full border border-salon-gold/30 z-0"></div>
+                                <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="About Loroi" class="relative z-10 w-full shadow-2xl grayscale hover:grayscale-0 transition-all duration-1000">
+                            </div>
+                            <div class="reveal order-1 md:order-2">
+                                <span class="text-salon-gold text-xs font-bold tracking-[0.3em] uppercase block mb-4">The Philosophy</span>
+                                <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-salon-black mb-8 leading-tight">A Sanctuary <br><span class="italic font-light text-gray-500">in the City</span></h2>
+                                <p class="text-gray-600 mb-6 leading-relaxed font-light tracking-wide text-sm text-justify">
+                                    Welcome to <strong>Loroi Salon</strong>. Located in the vibrant heart of Colombo, we blend international styling standards with the warmth of Sri Lankan hospitality. 
+                                </p>
+                                <p class="text-gray-600 mb-10 leading-relaxed font-light tracking-wide text-sm text-justify">
+                                    Whether you are a local resident looking for a routine refresh or a traveler seeking a moment of luxury amidst your journey, our salon is designed as an oasis. We speak your language—literally and stylistically.
+                                </p>
+                                <div class="flex items-center space-x-4 text-salon-black font-serif italic text-xl sm:text-2xl">
+                                    <span>"Where beauty meets tranquility."</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. OUR EXPERTISE (Redesigned) -->
+                <section class="py-24 sm:py-32 bg-white relative overflow-hidden">
+                    <!-- Subtle Grain Background -->
+                    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+                    
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                        <div class="text-center mb-16 sm:mb-20 reveal">
+                            <span class="text-salon-gold text-xs font-bold tracking-[0.3em] uppercase">Our Expertise</span>
+                            <h2 class="font-serif text-4xl sm:text-5xl mt-4 text-salon-black">Curated Services</h2>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+                            <!-- Card 1 -->
+                            <div class="group glass-card p-8 sm:p-10 flex flex-col justify-between reveal cursor-pointer relative overflow-hidden bg-white" onclick="navigateTo('services')">
+                                <div class="absolute top-0 right-0 p-4 sm:p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                                    <i data-lucide="scissors" class="w-16 h-16 sm:w-24 sm:h-24 text-salon-gold"></i>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl mb-4 group-hover:text-salon-gold transition-colors">Hair Artistry</h3>
+                                <div class="w-10 h-0.5 bg-salon-gold mb-6 group-hover:w-20 transition-all duration-500"></div>
+                                <p class="text-gray-500 font-light text-sm leading-loose mb-8">
+                                    Precision cuts, bespoke coloring, and restorative treatments tailored to your unique hair profile.
+                                </p>
+                                <span class="text-[10px] font-bold uppercase tracking-[0.2em] border-b border-gray-300 pb-1 group-hover:border-salon-gold transition-colors">Explore Menu</span>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="group glass-card p-8 sm:p-10 flex flex-col justify-between reveal cursor-pointer relative overflow-hidden bg-white transition-delay-100" onclick="navigateTo('services')">
+                                <div class="absolute top-0 right-0 p-4 sm:p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                                    <i data-lucide="sparkles" class="w-16 h-16 sm:w-24 sm:h-24 text-salon-gold"></i>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl mb-4 group-hover:text-salon-gold transition-colors">Skin & Esthetics</h3>
+                                <div class="w-10 h-0.5 bg-salon-gold mb-6 group-hover:w-20 transition-all duration-500"></div>
+                                <p class="text-gray-500 font-light text-sm leading-loose mb-8">
+                                    Rejuvenating facials and advanced skin therapies designed to combat tropical humidity and aging.
+                                </p>
+                                <span class="text-[10px] font-bold uppercase tracking-[0.2em] border-b border-gray-300 pb-1 group-hover:border-salon-gold transition-colors">Explore Menu</span>
+                            </div>
+
+                            <!-- Card 3 -->
+                            <div class="group glass-card p-8 sm:p-10 flex flex-col justify-between reveal cursor-pointer relative overflow-hidden bg-white transition-delay-200" onclick="navigateTo('services')">
+                                <div class="absolute top-0 right-0 p-4 sm:p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                                    <i data-lucide="palette" class="w-16 h-16 sm:w-24 sm:h-24 text-salon-gold"></i>
+                                </div>
+                                <h3 class="font-serif text-2xl sm:text-3xl mb-4 group-hover:text-salon-gold transition-colors">Nail Studio</h3>
+                                <div class="w-10 h-0.5 bg-salon-gold mb-6 group-hover:w-20 transition-all duration-500"></div>
+                                <p class="text-gray-500 font-light text-sm leading-loose mb-8">
+                                    Meticulous manicures, pedicures, and nail art using premium, long-lasting international polishes.
+                                </p>
+                                <span class="text-[10px] font-bold uppercase tracking-[0.2em] border-b border-gray-300 pb-1 group-hover:border-salon-gold transition-colors">Explore Menu</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. TRUSTED PARTNERS (Infinite Marquee) -->
+                <section class="py-12 sm:py-16 bg-salon-cream border-y border-gray-200 overflow-hidden">
+                    <div class="max-w-7xl mx-auto px-4 mb-8 sm:mb-10 text-center">
+                         <p class="text-[10px] font-bold uppercase tracking-[0.4em] text-gray-400">Trusted By The Best</p>
+                    </div>
+                    
+                    <div class="marquee-container w-full">
+                        <div class="marquee-content">
+                            <!-- Duplicate items to ensure smooth loop -->
+                            ${[...partners, ...partners, ...partners].map(partner => `
+                                <div class="mx-6 sm:mx-12 flex items-center justify-center opacity-40 hover:opacity-100 transition-opacity cursor-default">
+                                    <span class="text-lg sm:text-2xl font-serif font-bold text-salon-black whitespace-nowrap">${partner}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. EXPERIENCE / WHY CHOOSE US -->
+                <section class="py-24 sm:py-32 bg-salon-black text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mr-40 -mt-40 w-[600px] h-[600px] bg-salon-gold/5 rounded-full blur-[100px]"></div>
+                    <div class="absolute bottom-0 left-0 -ml-40 -mb-40 w-[400px] h-[400px] bg-white/5 rounded-full blur-[80px]"></div>
+                    
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                        <div class="grid md:grid-cols-2 gap-16 md:gap-24 items-center">
+                            <div class="reveal">
+                                <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl mb-10 leading-none">The Loroi <br><span class="text-salon-gold italic">Standard</span></h2>
+                                <div class="space-y-8 sm:space-y-12">
+                                    <div class="group">
+                                        <div class="flex items-baseline mb-3">
+                                            <span class="text-salon-gold font-serif text-xl sm:text-2xl mr-4">01.</span>
+                                            <h4 class="text-lg sm:text-xl font-light tracking-widest uppercase group-hover:text-salon-gold transition-colors">Unmatched Hygiene</h4>
+                                        </div>
+                                        <p class="text-gray-500 text-sm font-light leading-relaxed pl-10 border-l border-gray-800 ml-2">We strictly adhere to international hygiene protocols. Every tool is sterilized, and single-use kits are standard.</p>
+                                    </div>
+                                    <div class="group">
+                                        <div class="flex items-baseline mb-3">
+                                            <span class="text-salon-gold font-serif text-xl sm:text-2xl mr-4">02.</span>
+                                            <h4 class="text-lg sm:text-xl font-light tracking-widest uppercase group-hover:text-salon-gold transition-colors">Global Expertise</h4>
+                                        </div>
+                                        <p class="text-gray-500 text-sm font-light leading-relaxed pl-10 border-l border-gray-800 ml-2">Our stylists train regularly with international experts to stay ahead of global trends and techniques.</p>
+                                    </div>
+                                    <div class="group">
+                                        <div class="flex items-baseline mb-3">
+                                            <span class="text-salon-gold font-serif text-xl sm:text-2xl mr-4">03.</span>
+                                            <h4 class="text-lg sm:text-xl font-light tracking-widest uppercase group-hover:text-salon-gold transition-colors">Premium Comfort</h4>
+                                        </div>
+                                        <p class="text-gray-500 text-sm font-light leading-relaxed pl-10 border-l border-gray-800 ml-2">Enjoy complimentary Ceylon tea, high-speed Wi-Fi, and a curated acoustic playlist while we pamper you.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="h-[400px] sm:h-[600px] bg-gray-900 relative reveal transition-delay-200">
+                                <img src="https://merchantview360.com/wp-content/uploads/2016/08/Taz-Hair-Company-Toronto-CA-hair-salon-wash-basin.jpg" alt="Salon Washing Area" class="w-full h-full object-cover opacity-60 hover:opacity-80 transition-opacity duration-700">
+                                <div class="absolute inset-0 border border-white/10 m-4 pointer-events-none"></div>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="glass-card p-6 sm:p-8 text-center backdrop-blur-md">
+                                        <span class="block text-salon-black font-serif text-2xl sm:text-3xl italic mb-2">Relax</span>
+                                        <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-salon-black">And Unwind</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. IMPROVED TESTIMONIALS SECTION -->
+                <section class="py-24 sm:py-32 bg-white relative">
+                    <div class="absolute top-0 right-0 text-[150px] sm:text-[300px] text-gray-100 font-serif leading-none -mt-10 sm:-mt-20 opacity-40 select-none">”</div>
+                    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                        <div class="text-center mb-16 reveal">
+                             <p class="text-salon-gold tracking-[0.3em] text-xs font-bold uppercase mb-4">Testimonials</p>
+                             <h2 class="font-serif text-4xl sm:text-5xl text-salon-black">Client Stories</h2>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+                            ${testimonials.map((t, index) => `
+                                <div class="glass-card p-8 sm:p-10 flex flex-col justify-between reveal group" style="transition-delay: ${index * 100}ms">
+                                    <div class="mb-6">
+                                        <i data-lucide="quote" class="w-6 h-6 sm:w-8 sm:h-8 text-salon-gold mb-6 opacity-60"></i>
+                                        <p class="text-gray-600 text-sm leading-loose font-light italic relative z-10">
+                                            "${t.text}"
+                                        </p>
+                                    </div>
+                                    <div class="flex items-center pt-6 border-t border-gray-200 mt-4 group-hover:border-salon-gold transition-colors">
+                                        <div class="w-10 h-10 rounded-full bg-salon-cream flex items-center justify-center text-salon-gold font-serif font-bold text-xl mr-4 border border-salon-gold/20">
+                                            ${t.name.charAt(0)}
+                                        </div>
+                                        <div>
+                                            <p class="font-serif text-lg text-salon-black">${t.name}</p>
+                                            <p class="text-[10px] text-gray-400 uppercase tracking-widest">${t.role}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. LOCATION / CONTACT SECTION -->
+                <section id="contact-section" class="py-16 sm:py-20 bg-salon-cream">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="bg-white rounded-none shadow-2xl overflow-hidden reveal">
+                            <div class="grid md:grid-cols-2">
+                                <div class="p-8 sm:p-16 flex flex-col justify-center">
+                                    <span class="text-salon-gold text-xs font-bold tracking-[0.3em] uppercase mb-4">Get In Touch</span>
+                                    <h2 class="font-serif text-4xl md:text-5xl mb-8">Visit Us</h2>
+                                    <p class="text-gray-500 mb-10 sm:mb-12 font-light leading-relaxed text-sm">Located in the prestigious Cinnamon Gardens, we are easily accessible from all major hotels in Colombo.</p>
+                                    
+                                    <div class="space-y-6 sm:space-y-8">
+                                        <div class="flex items-start">
+                                            <i data-lucide="map-pin" class="w-4 h-4 sm:w-5 sm:h-5 text-salon-gold mt-1 mr-4 sm:mr-6"></i>
+                                            <div>
+                                                <h4 class="text-xs font-bold uppercase tracking-widest mb-1">Address</h4>
+                                                <p class="text-gray-500 text-sm font-light">No. 14, Horton Place, Colombo 07</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="flex items-start">
+                                            <i data-lucide="phone" class="w-4 h-4 sm:w-5 sm:h-5 text-salon-gold mt-1 mr-4 sm:mr-6"></i>
+                                            <div>
+                                                <h4 class="text-xs font-bold uppercase tracking-widest mb-1">Call Us</h4>
+                                                <p class="text-gray-500 text-sm font-light">+94 11 234 5678</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-start">
+                                            <i data-lucide="clock" class="w-4 h-4 sm:w-5 sm:h-5 text-salon-gold mt-1 mr-4 sm:mr-6"></i>
+                                            <div>
+                                                <h4 class="text-xs font-bold uppercase tracking-widest mb-1">Open Daily</h4>
+                                                <p class="text-gray-500 text-sm font-light">09:00 AM - 08:00 PM</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="h-[300px] sm:h-[500px] md:h-auto bg-gray-200 relative">
+                                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.902932303531!2d79.8612!3d6.9147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae259d61c6b8401%3A0x6b8d348003463630!2sCinnamon%20Gardens%2C%20Colombo!5e0!3m2!1sen!2slk!4v1620000000000!5m2!1sen!2slk" width="100%" height="100%" style="border:0; filter: grayscale(100%) invert(100%) contrast(83%);" allowfullscreen="" loading="lazy"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function getServicesPage() {
+            return `
+                <div class="relative min-h-screen bg-fixed bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                    <!-- Overlay -->
+                    <div class="absolute inset-0 bg-black/70 backdrop-blur-[2px]"></div>
+
+                    <div class="relative z-10 pt-40 pb-20 sm:pb-32">
+                        <div class="max-w-7xl mx-auto px-4 text-center mb-16 sm:mb-20">
+                            <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl text-white mb-6 reveal active">Our Menu</h1>
+                            <p class="text-gray-300 max-w-2xl mx-auto font-light tracking-wide text-sm reveal active" style="transition-delay: 0.2s">Transparent pricing. Premium products. Expert care.</p>
+                        </div>
+                    
+                        <div class="max-w-5xl mx-auto px-4 space-y-12 sm:space-y-16">
+                            ${services.map((category, idx) => `
+                                <div class="glass-card p-8 sm:p-12 rounded-lg reveal active" style="transition-delay: ${idx * 0.2}s">
+                                    <div class="text-center mb-8 sm:mb-10">
+                                        <h2 class="font-serif text-3xl sm:text-4xl text-salon-black mb-2">${category.category}</h2>
+                                        <p class="text-gray-500 font-light text-sm italic">${category.description}</p>
+                                        <div class="w-16 h-px bg-salon-gold mx-auto mt-6"></div>
+                                    </div>
+                                    <div class="space-y-4 sm:space-y-6">
+                                        ${category.items.map((item, i) => `
+                                            <div class="flex justify-between items-end group cursor-default hover:pl-2 sm:hover:pl-4 transition-all duration-300 border-b border-transparent hover:border-gray-100 pb-2">
+                                                <div class="flex-grow">
+                                                    <span class="font-serif text-xl sm:text-2xl text-gray-800 group-hover:text-salon-gold transition-colors">${item.name}</span>
+                                                </div>
+                                                <div class="border-b border-dotted border-gray-400 mx-4 sm:mx-6 h-1 flex-grow hidden md:inline-block w-full opacity-30"></div>
+                                                <span class="text-gray-600 font-sans text-xs sm:text-sm font-medium tracking-wide bg-white/50 px-3 py-1 rounded-full">${item.price}</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            `).join('')}
+                            
+                            <div class="glass-card p-8 sm:p-12 text-center reveal active" style="transition-delay: 0.8s; background: rgba(212, 175, 55, 0.1);">
+                                <h3 class="font-serif text-xl sm:text-2xl mb-4 text-salon-black">Custom Experiences</h3>
+                                <p class="text-sm text-gray-600 font-light mb-8">We offer bespoke packages for weddings and special events.</p>
+                                <button onclick="document.getElementById('contact-section')?.scrollIntoView({behavior: 'smooth'}) || navigateTo('home')" class="btn-luxury border border-salon-black text-salon-black px-10 py-3 uppercase tracking-[0.2em] text-[10px] font-bold hover:border-transparent bg-white/50">Contact Us</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getGalleryPage() {
+            const images = [
+                "https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1620331313123-6c8f438dd1c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            ];
+            
+            return `
+                 <div class="bg-salon-cream pt-40 pb-16 sm:pb-20 reveal">
+                    <div class="max-w-7xl mx-auto px-4 text-center">
+                        <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl mb-6">The Gallery</h1>
+                        <p class="text-gray-500 max-w-2xl mx-auto font-light tracking-wide text-sm">A glimpse into our world of style and precision.</p>
+                    </div>
+                </div>
+                <div class="max-w-7xl mx-auto px-4 py-16 sm:py-20 pb-32 sm:pb-40">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                        ${images.map(img => `
+                            <div class="aspect-[3/4] overflow-hidden group relative reveal bg-gray-100">
+                                <img src="${img}" alt="Gallery Image" class="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-110 grayscale hover:grayscale-0">
+                                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="text-center mt-16 sm:mt-20 reveal">
+                         <p class="text-gray-500 font-light text-sm italic">Follow us on Instagram <a href="#" class="text-salon-gold hover:underline">@LoroiSalonColombo</a></p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getFaqPage() {
+            return `
+                <div class="bg-white pt-40 pb-16 sm:pb-20 reveal">
+                    <div class="max-w-7xl mx-auto px-4 text-center">
+                        <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl mb-6">FAQ</h1>
+                        <p class="text-gray-500 max-w-2xl mx-auto font-light tracking-wide text-sm">Common questions from our local and international guests.</p>
+                    </div>
+                </div>
+                <div class="max-w-3xl mx-auto px-4 pb-32 sm:pb-40 reveal">
+                    <div class="space-y-4 sm:space-y-6">
+                        ${faqs.map((faq, index) => `
+                            <div class="border-b border-gray-200">
+                                <button onclick="toggleFaq(${index})" class="w-full py-6 sm:py-8 text-left flex justify-between items-center focus:outline-none group">
+                                    <span class="font-serif text-lg sm:text-xl text-salon-black group-hover:text-salon-gold transition-colors pr-8">${faq.q}</span>
+                                    <i data-lucide="plus" id="icon-${index}" class="w-4 h-4 text-gray-400 transform transition-transform duration-300 font-thin"></i>
+                                </button>
+                                <div id="ans-${index}" class="hidden pb-6 sm:pb-8 text-gray-500 font-light text-sm leading-loose">
+                                    ${faq.a}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="mt-16 sm:mt-20 bg-salon-cream p-8 sm:p-12 text-center reveal">
+                        <h4 class="font-serif text-xl sm:text-2xl mb-4">Have more questions?</h4>
+                        <p class="text-sm text-gray-500 font-light mb-6">Call us directly or send us a message.</p>
+                        <a href="mailto:hello@loroisalon.lk" class="text-salon-gold font-bold tracking-widest text-xs uppercase hover:underline">hello@loroisalon.lk</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- Core Functions ---
+
+        function navigateTo(pageId) {
+            const mainContent = document.getElementById('main-content');
+            
+            // 1. Add Exit Class (Fade Out / Move Down)
+            mainContent.classList.add('page-exit');
+            
+            // 2. Wait for animation (400ms) before swapping content
+            setTimeout(() => {
+                window.scrollTo(0, 0);
+                
+                // Render content based on pageId
+                switch(pageId) {
+                    case 'home':
+                        mainContent.innerHTML = getHomePage();
+                        break;
+                    case 'services':
+                        mainContent.innerHTML = getServicesPage();
+                        break;
+                    case 'gallery':
+                        mainContent.innerHTML = getGalleryPage();
+                        break;
+                    case 'faq':
+                        mainContent.innerHTML = getFaqPage();
+                        break;
+                    default:
+                        mainContent.innerHTML = getHomePage();
+                }
+
+                // Re-initialize icons
+                if (window.lucide) {
+                    lucide.createIcons();
+                }
+                
+                // Initialize Scroll Animations
+                initScrollReveal();
+
+                // 3. Remove Exit Class (Fade In)
+                mainContent.classList.remove('page-exit');
+                
+            }, 400); // 400ms Delay
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const menuBtn = document.getElementById('menu-btn');
+            
+            if (!menu.classList.contains('active')) {
+                // Open Menu
+                menu.classList.add('active'); // Activates opacity/visibility transitions
+                setTimeout(() => {
+                    menuBtn.classList.add('menu-open');
+                }, 10); // Slight delay for smoother start
+            } else {
+                // Close Menu
+                menuBtn.classList.remove('menu-open');
+                setTimeout(() => {
+                    menu.classList.remove('active'); // Deactivates opacity/visibility transitions
+                }, 400); // Wait for transition (400ms)
+            }
+        }
+
+        function toggleFaq(index) {
+            const ans = document.getElementById(`ans-${index}`);
+            const icon = document.getElementById(`icon-${index}`);
+            
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                icon.classList.add('rotate-45'); // Rotate plus to x
+            } else {
+                ans.classList.add('hidden');
+                icon.classList.remove('rotate-45');
+            }
+        }
+
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    // Check if the element is active AND is currently intersecting
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            reveals.forEach(reveal => observer.observe(reveal));
+        }
+
+        // --- Initialization ---
+        
+        window.onload = function() {
+            navigateTo('home');
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                const navContainer = document.getElementById('nav-container');
+                if (window.scrollY > 50) {
+                    nav.classList.add('shadow-lg');
+                    navContainer.classList.remove('h-24');
+                    navContainer.classList.add('h-20');
+                } else {
+                    nav.classList.remove('shadow-lg');
+                    navContainer.classList.remove('h-20');
+                    navContainer.classList.add('h-24');
+                }
+            });
+        };
+
+    </script>
+</body>
+</html>
